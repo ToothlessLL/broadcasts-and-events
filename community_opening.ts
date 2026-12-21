@@ -7,11 +7,11 @@ import { Image } from '@napi-rs/canvas';
 
 CommunityOpening.title = '2026 Winter Community Opening';
 CommunityOpening.filename = '2026 Winter Community Opening.png';
-CommunityOpening.width = 1205;
+CommunityOpening.width = 1005;
 // CommunityOpening.height += 60;
 const imageRootPath = './images/';
 
-const extraGap = 50;
+const extraGap = 10;
 
 const canvas: Promise<Canvas> | Canvas = await get_skeleton_image(CommunityOpening);
 
@@ -31,7 +31,65 @@ GlobalFonts.registerFromPath(`./Fonts/trajan-pro\\TrajanPro-Regular.ttf`, 'traja
 GlobalFonts.registerFromPath(`.\\Fonts\\runescape_uf\\runescape_uf.ttf`, 'runescape');
 
 /* paste here */
-
+broadcasts.get(`Barrows dye`).data = {count: 124, value: 48711321.6};
+broadcasts.get(`Shadow dye`).data = {count: 74, value: 593553858};
+broadcasts.get(`Ice dye`).data = {count: 66, value: 503500000};
+broadcasts.get(`Third Age dye`).data = {count: 22, value: 7725000000};
+broadcasts.get(`Blood dye`).data = {count: 24, value: 7842499999.5};
+broadcasts.get(`Third age full helmet`).data = {count: 3, value: 180570890};
+broadcasts.get(`Third age platebody`).data = {count: 1, value: 215000000};
+broadcasts.get(`Third age platelegs`).data = {count: 1, value: 407003380};
+broadcasts.get(`Third age kiteshield`).data = {count: 1, value: 203692380.5};
+broadcasts.get(`Backstab cape`).data = {count: 63, value: 951840.5};
+broadcasts.get(`Third age mage hat`).data = {count: 3, value: 156918520.5};
+broadcasts.get(`Third age robe top`).data = {count: 0, value: 295000000};
+broadcasts.get(`Third age robe`).data = {count: 1, value: 211000001.5};
+broadcasts.get(`Third age amulet`).data = {count: 1, value: 251024000};
+broadcasts.get(`Sack of effigies`).data = {count: 28, value: 742950};
+broadcasts.get(`Third age ranger coif`).data = {count: 0, value: 135315448.5};
+broadcasts.get(`Third age ranger body`).data = {count: 1, value: 132000000};
+broadcasts.get(`Third age ranger chaps`).data = {count: 2, value: 118077671.5};
+broadcasts.get(`Third age vambraces`).data = {count: 0, value: 110929862};
+broadcasts.get(`Explosive barrel`).data = {count: 1, value: 91733893};
+broadcasts.get(`Third age druidic wreath`).data = {count: 5, value: 194503000};
+broadcasts.get(`Third age druidic robe top`).data = {count: 0, value: 138550000};
+broadcasts.get(`Third age druidic robe bottom`).data = {count: 4, value: 135055500};
+broadcasts.get(`Third age druidic staff`).data = {count: 3, value: 193204053.5};
+broadcasts.get(`Third age druidic cloak`).data = {count: 4, value: 119893500};
+broadcasts.get(`Second-Age full helm`).data = {count: 0, value: 660500000.5};
+broadcasts.get(`Second-Age platebody`).data = {count: 0, value: 987500000};
+broadcasts.get(`Second-Age platelegs`).data = {count: 1, value: 2554450262.5};
+broadcasts.get(`Second-Age sword`).data = {count: 0, value: 425055500};
+broadcasts.get(`Orlando Smith's hat`).data = {count: 1, value: 15103500000};
+broadcasts.get(`Second-Age mage mask`).data = {count: 0, value: 870500000};
+broadcasts.get(`Second-Age robe top`).data = {count: 0, value: 1007620962.5};
+broadcasts.get(`Second-Age robe bottom`).data = {count: 0, value: 907977928};
+broadcasts.get(`Second-Age staff`).data = {count: 1, value: 320025093};
+broadcasts.get(`Golden Compass`).data = {count: 4, value: 0};
+broadcasts.get(`Second-Age range coif`).data = {count: 1, value: 535500000};
+broadcasts.get(`Second-Age range top`).data = {count: 0, value: 890500000};
+broadcasts.get(`Second-Age range legs`).data = {count: 0, value: 743554937};
+broadcasts.get(`Second-Age bow`).data = {count: 3, value: 1374999996};
+broadcasts.get(`Blank`).data = {count: 0, value: 0};
+const topGP = [
+	{name: 'Reamboo', gp: 75314612203}
+	, {name: 'Elba', gp: 48636555442}
+	, {name: 'trap donkey', gp: 44792056332}
+	, {name: 'Finally', gp: 42960982222}
+	, {name: 'AndyB', gp: 36190343531}
+	, {name: 'Jenspa', gp: 33648630671}
+	, {name: 'Drewen', gp: 30376538554}
+	, {name: 'Zte', gp: 29149889919}
+];
+const totalCaskets = 163977;
+const totalParticipants = 50;
+// doubleBroadcasts.push({name: '', item1: '', item2: ''});
+// doubleBroadcasts.push({name: '', item1: '', item2: ''});
+ClueTitles.hard.base.list.push('GraceePants');
+ClueTitles.master.base.list.push('Finally');
+ClueTitles.master.base.list.push('Drewen');
+ClueTitles.master.base.list.push('Ecruteak');
+ClueTitles.elite.base.list.push('AndyB');
 /*end here */
 
 const textStart = 490;
@@ -188,7 +246,7 @@ Promise.all([Promise.all(itemImageMap)])
 	// // textConfig.xPosition = textCenter - context.measureText(title).width/2 + context.measureText(`Total value: `).width;
 	// // context.fillText(numberWithCommas(totalValue), textCenter - context.measureText(title).width/2 + context.measureText(`Total value: `).width, currentHeight);
 
-	textConfig.text = `Top 3 GP earned`;
+	textConfig.text = `Top ${topGP.length} GP earned`;
 	textConfig.fillStyle = Colors.ivory;
 	currentHeight += context.measureText(textConfig.text).actualBoundingBoxAscent + padding + 10 + extraGap;
 	textConfig.xPosition = textCenter - context.measureText(textConfig.text).width/2;
@@ -210,7 +268,7 @@ Promise.all([Promise.all(itemImageMap)])
 		tempTextConfig.text = numberWithCommas(value.gp);
 		textConfig.text = `${value.name}: `;
 		textConfig.fillStyle = Colors.yellow;
-		currentHeight += context.measureText(`${tempTextConfig.text}${textConfig.text}`).actualBoundingBoxAscent + 10;
+		currentHeight += context.measureText(`${tempTextConfig.text}${textConfig.text}`).actualBoundingBoxAscent + 20;
 		textConfig.yPosition = currentHeight;
 		textConfig.xPosition = textCenter - context.measureText(`${tempTextConfig.text}${textConfig.text}`).width/2;
 		textOutput.push({...textConfig});
