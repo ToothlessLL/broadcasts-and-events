@@ -83,7 +83,7 @@ const topGP = [
 	, {name: 'Mr Cob', gp: 26847568548}
 	, {name: 'o Mew', gp: 21661756963}
 ];
-const totalCaskets = 163977;
+const totalCaskets = 163977 + 25;
 const totalParticipants = 50;
 // doubleBroadcasts.push({name: '', item1: '', item2: ''});
 // doubleBroadcasts.push({name: '', item1: '', item2: ''});
