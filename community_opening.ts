@@ -235,7 +235,7 @@ Promise.all([Promise.all(itemImageMap)])
 	// // textConfig.xPosition = textCenter - context.measureText(title).width/2 + context.measureText(`Total value: `).width;
 	// // context.fillText(numberWithCommas(totalValue), textCenter - context.measureText(title).width/2 + context.measureText(`Total value: `).width, currentHeight);
 
-	textConfig.text = `Top 3 GP earned`;
+	textConfig.text = `Top ${topGP.length} GP earned`;
 	textConfig.fillStyle = Colors.ivory;
 	currentHeight += context.measureText(textConfig.text).actualBoundingBoxAscent + padding + 10;
 	textConfig.xPosition = textCenter - context.measureText(textConfig.text).width/2;
