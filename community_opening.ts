@@ -11,7 +11,7 @@ CommunityOpening.width = 1005;
 // CommunityOpening.height += 60;
 const imageRootPath = './images/';
 
-const extraGap = 10;
+const extraGap = 0;
 
 const canvas: Promise<Canvas> | Canvas = await get_skeleton_image(CommunityOpening);
 
@@ -80,6 +80,8 @@ const topGP = [
 	, {name: 'Jenspa', gp: 33648630671}
 	, {name: 'Drewen', gp: 30376538554}
 	, {name: 'Zte', gp: 29149889919}
+	, {name: 'Mr Cob', gp: 26847568548}
+	, {name: 'o Mew', gp: 21661756963}
 ];
 const totalCaskets = 163977;
 const totalParticipants = 50;
@@ -268,7 +270,7 @@ Promise.all([Promise.all(itemImageMap)])
 		tempTextConfig.text = numberWithCommas(value.gp);
 		textConfig.text = `${value.name}: `;
 		textConfig.fillStyle = Colors.yellow;
-		currentHeight += context.measureText(`${tempTextConfig.text}${textConfig.text}`).actualBoundingBoxAscent + 20;
+		currentHeight += context.measureText(`${tempTextConfig.text}${textConfig.text}`).actualBoundingBoxAscent + 15;
 		textConfig.yPosition = currentHeight;
 		textConfig.xPosition = textCenter - context.measureText(`${tempTextConfig.text}${textConfig.text}`).width/2;
 		textOutput.push({...textConfig});
